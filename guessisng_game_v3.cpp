@@ -14,8 +14,7 @@ void startCountdown(int seconds) {
             this_thread::sleep_for(chrono::seconds(1));
         }
         cout << "Timer finished!\n";
-        return 0;
-         terminate();
+       terminate();
         }).detach();
 }
 int main(){
