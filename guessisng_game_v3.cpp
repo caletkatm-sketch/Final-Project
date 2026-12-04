@@ -15,6 +15,7 @@ void startCountdown(int seconds) {
         }
         cout << "Timer finished!\n";
         return 0;
+         terminate();
         }).detach();
 }
 int main(){
