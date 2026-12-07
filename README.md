@@ -1,7 +1,7 @@
 # Number Guessing Game (C++)
 
 CST 113 Final Project, SUNY Broome, Fall 2026
-Team: Oumer Shamil, Troy
+Team: Oumer Shamil, Troy Caletka
 
 The computer picks a random number and you try to guess it before you run out of guesses or time.
 
