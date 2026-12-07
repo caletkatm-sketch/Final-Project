@@ -1,3 +1,16 @@
+/*
+ * Program:     Number Guessing Game
+ * Authors:     Oumer Shamil, Troy Caletka
+ * Course:      CST 113 - SUNY Broome, Fall 2026
+ * Description: The computer picks a random number and the player guesses it
+ *              using Too low / Too high hints, before running out of guesses
+ *              or time. Standard game: 3 levels (0-10, 0-50, 0-100).
+ *              Custom game: one round with the player's own maximum.
+ * Inputs:      Y/N for custom game, maximum number (custom only),
+ *              number of guesses, number of seconds, each guess
+ * Outputs:     Too low / Too high hints with seconds left,
+ *              win, lose, or time's-up messages
+ */
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
