@@ -4,6 +4,7 @@
 #include <chrono>
 
 using namespace std;
+using namespace std::chrono;
 
 int main() {
     srand(time(0));   // seed random
@@ -13,7 +14,7 @@ int main() {
     int secretNumber;
     int guess;
     int numGuesses;
-    int seconds;
+    int timeLimit;
     bool customGame = false;
 
     char choice;
@@ -64,10 +65,10 @@ int main() {
         cout << "How many guesses do you want? ";
         cin >> numGuesses;
         cout << "How many seconds do you want?" << endl;
-        cin >> seconds;
+        cin >> timeLimit;
 
         // start timer
-        chrono::steady_clock::time_point startTime = chrono::steady_clock::now();
+        steady_clock::time_point startTime = steady_clock::now();
         bool timeUp = false;
 
         bool guessedRight = false;
@@ -80,10 +81,10 @@ int main() {
             cin >> guess;
 
             // seconds passed
-            int elapsed = chrono::duration_cast<chrono::seconds>(
-                chrono::steady_clock::now() - startTime).count();
+            int elapsed = duration_cast<seconds>(
+                steady_clock::now() - startTime).count();
 
-            if (elapsed > seconds)   // out of time
+            if (elapsed > timeLimit)   // out of time
             {
                 timeUp = true;
                 break;
@@ -96,11 +97,11 @@ int main() {
             }
             else if (guess < secretNumber)
             {
-                cout << "Too low! (" << seconds - elapsed << "s left)" << endl;
+                cout << "Too low! (" << timeLimit - elapsed << "s left)" << endl;
             }
             else
             {
-                cout << "Too high! (" << seconds - elapsed << "s left)" << endl;
+                cout << "Too high! (" << timeLimit - elapsed << "s left)" << endl;
             }
             count++;
         }
