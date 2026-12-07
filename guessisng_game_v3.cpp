@@ -1,87 +1,93 @@
-
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
-#include<thread>
-#include<chrono>
+#include <chrono>
 
 using namespace std;
 
-void startCountdown(int seconds) {
-    thread([seconds]() {
-        for (int i = seconds; i >= 0; --i) {
-            cout << "\t\tCountdown: " << i << "s\n";
-            this_thread::sleep_for(chrono::seconds(1));
-        }
-        cout << "Timer finished!\n";
-       terminate();
-        }).detach();
-}
-int main(){
-    srand(time(0)); 
+int main() {
+    srand(time(0));   // seed random
 
     int level = 1;
-    int maxNumber;
+    int maxNumber = 10;
     int secretNumber;
     int guess;
     int numGuesses;
-    
     int seconds;
+    bool customGame = false;
 
     char choice;
     cout << "Welcome to the Number Guessing Game!" << endl;
-    cout << "Do you want To play a custom Guessing Game (Y or N)? " << endl;
+    cout << "Do you want to play a custom Guessing Game (Y or N)? " << endl;
     cin >> choice;
+
+    // ask until Y or N
+    while (choice != 'Y' && choice != 'y' && choice != 'N' && choice != 'n') {
+        cout << "Please answer Y or N: ";
+        cin >> choice;
+    }
+
     if (choice == 'Y' || choice == 'y') {
-        cout << "what Should the maximum number should be?"<<endl;
+        cout << "What should the maximum number be?" << endl;
         cin >> maxNumber;
-        level = 4;
+        customGame = true;
     }
-    else if (choice == 'N' || choice == 'n') {
-        
-    }
-    else{
-        cout << "Please Answer Y or N :";
 
-    }
-    while (level <= 4)
+    // play 3 levels
+    while (level <= 3)
     {
-        
-        if (level == 1)
+        // set level range
+        if (!customGame)
         {
-            maxNumber = 10;
+            if (level == 1)
+            {
+                maxNumber = 10;
+            }
+            else if (level == 2)
+            {
+                maxNumber = 50;
+            }
+            else
+            {
+                maxNumber = 100;
+            }
         }
-        else if (level == 2)
-        {
-            maxNumber = 50;
-        }
-        else if (level = 4) {
 
-        }
-        else 
-        {
-            maxNumber = 100;
-        }
-
-        secretNumber = rand() % (maxNumber + 1);
+        secretNumber = rand() % (maxNumber + 1);   // 0 to maxNumber
 
         cout << endl;
-        cout << "----- LEVEL " << level << " -----" << endl;
+        if (customGame)
+            cout << "----- CUSTOM GAME -----" << endl;
+        else
+            cout << "----- LEVEL " << level << " -----" << endl;
         cout << "I picked a number from 0 to " << maxNumber << "." << endl;
         cout << "How many guesses do you want? ";
         cin >> numGuesses;
-        cout << "How much seconds do you want?" << endl;
+        cout << "How many seconds do you want?" << endl;
         cin >> seconds;
-        startCountdown(seconds);
 
+        // start timer
+        chrono::steady_clock::time_point startTime = chrono::steady_clock::now();
+        bool timeUp = false;
 
         bool guessedRight = false;
         int count = 1;
 
-        while (count <= numGuesses && !guessedRight)
+        // guess loop
+        while (count <= numGuesses && !guessedRight && !timeUp)
         {
             cout << "Guess " << count << ": ";
             cin >> guess;
+
+            // seconds passed
+            int elapsed = chrono::duration_cast<chrono::seconds>(
+                chrono::steady_clock::now() - startTime).count();
+
+            if (elapsed > seconds)   // out of time
+            {
+                timeUp = true;
+                break;
+            }
 
             if (guess == secretNumber)
             {
@@ -90,24 +96,39 @@ int main(){
             }
             else if (guess < secretNumber)
             {
-                cout << "Too low!" << endl;
+                cout << "Too low! (" << seconds - elapsed << "s left)" << endl;
             }
             else
             {
-                cout << "Too high!" << endl;
+                cout << "Too high! (" << seconds - elapsed << "s left)" << endl;
             }
             count++;
         }
 
+        // round result
         if (guessedRight)
         {
-            level++; 
+            if (customGame)
+            {
+                cout << endl << "You beat the custom game! You win!" << endl;
+                return 0;
+            }
+            level++;   // next level
         }
         else
         {
-            cout << "You ran out of guesses. The number was " << secretNumber << "." << endl;
+            if (timeUp)
+                cout << "Time's up! The number was " << secretNumber << "." << endl;
+            else
+                cout << "You ran out of guesses. The number was " << secretNumber << "." << endl;
+
+            if (customGame)
+            {
+                cout << "Game over." << endl;
+                return 0;
+            }
             cout << "Resetting to Level 1..." << endl;
-            level = 1; 
+            level = 1;   // restart
         }
     }
 
